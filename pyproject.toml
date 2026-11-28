@@ -1,0 +1,28 @@
+[project]
+name = "shop"
+version = "0.1.0"
+description = "Coffee Anytime, the small online shop built by the software factory."
+requires-python = "==3.14.*"
+dependencies = [
+    "fastapi==0.165.0",
+    "jinja2==3.1.6",
+    "uvicorn==0.54.0",
+]
+
+[tool.uv]
+# An application, not a library: uv installs the dependencies only, never builds the project.
+package = false
+# Cooldown: ignore package versions published in the last 7 days. A new release that turns
+# out to be malicious is usually found and pulled within that time.
+exclude-newer = "7 days"
+
+[tool.pytest.ini_options]
+# Tests import the app as `shop` from the repository root.
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "httpx==0.28.1",
+    "pytest==9.2.0",
+]

@@ -63,8 +63,15 @@ jobs:
         with:
           persist-credentials: false # do not leave the job token in .git/config
 
-      # STACK (session 4): add the toolchain setup (action pinned by SHA, exact version) and
-      # the frozen-lockfile install here, the same commands as in ci.yml.
+      # The same toolchain and install as in ci.yml, so the writer's test run matches ci's.
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.12.4" # exact uv, the same as in the Dockerfile
+          python-version: "3.14.7" # exact Python, the same as .python-version
+          enable-cache: false # nothing carried over from other runs
+      - name: Install from the lockfile
+        run: uv sync --locked
 
       - name: Build the prompt (the ticket goes in as data)
         env:
@@ -116,9 +123,8 @@ jobs:
           #   command that is not read-only and not in --allowedTools is refused, because
           #   nobody is there to approve it.
           # --allowedTools: the file tools, named one by one. In the first run acceptEdits
-          #   alone did not let the writer edit a file.
-          #   STACK (session 4): add the exact test command to this list and nothing wider,
-          #   for example  --allowedTools "Read,Glob,Grep,Edit,Write,Bash(npm test)"
+          #   alone did not let the writer edit a file. Plus exactly one command, the test
+          #   command from ci.yml; no other arguments, no other uv command.
           # --disallowedTools: no web access and no MCP servers.
           # --json-schema: the answer must be this JSON object, or the step fails.
           claude_args: |
@@ -126,7 +132,7 @@ jobs:
             --max-turns 50
             --max-budget-usd 5
             --permission-mode acceptEdits
-            --allowedTools "Read,Glob,Grep,Edit,Write"
+            --allowedTools "Read,Glob,Grep,Edit,Write,Bash(uv run --locked pytest)"
             --disallowedTools "WebFetch,WebSearch,mcp__*"
             --strict-mcp-config
             --json-schema '{"type":"object","additionalProperties":false,"required":["status","summary","pr_body"],"properties":{"status":{"type":"string","enum":["done","needs_human"]},"summary":{"type":"string"},"pr_body":{"type":"string"}}}'
