@@ -137,19 +137,15 @@ jobs:
             fi
           fi
           exit "$fail"
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.12.4" # exact uv, the same as in the Dockerfile
+          python-version: "3.14.7" # exact Python, the same as .python-version
+          enable-cache: false # nothing carried over from other runs
       - name: The lockfile matches the manifest
-        # STACK (session 4): replace this step with the stack's frozen-lockfile install, the
-        # command that fails when the lockfile and the manifest disagree (for example
-        # `npm ci`, `composer install` after `composer validate --strict`, `mvn` with a
-        # lockfile plugin). Until an app exists there is nothing to check; once a Dockerfile
-        # exists and this step is still a placeholder, it fails.
-        run: |
-          if [ ! -f Dockerfile ]; then
-            echo "::notice::No app yet (session 4). No lockfile to check."
-            exit 0
-          fi
-          echo "::error::An app exists but ci.yml has no frozen-lockfile command yet."
-          exit 1
+        # --locked: uv refuses to install if uv.lock does not match pyproject.toml.
+        run: uv sync --locked
 
   tests:
     name: tests
@@ -161,19 +157,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false # do not leave the job token in .git/config
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.12.4" # exact uv, the same as in the Dockerfile
+          python-version: "3.14.7" # exact Python, the same as .python-version
+          enable-cache: false # nothing carried over from other runs
+      - name: Install from the lockfile
+        run: uv sync --locked
       - name: Run the test suite
-        # STACK (session 4): replace this step with the toolchain setup (action pinned by SHA,
-        # exact version), the frozen-lockfile install and the test command. The commands stay
-        # here, in a protected file, and not in a script an agent could edit. Until an app
-        # exists there is nothing to test; once a Dockerfile exists and this step is still a
-        # placeholder, it fails.
-        run: |
-          if [ ! -f Dockerfile ]; then
-            echo "::notice::No app yet (session 4). No tests to run."
-            exit 0
-          fi
-          echo "::error::An app exists but ci.yml has no test command yet."
-          exit 1
+        # The test command stays here, in a protected file, not in a script an agent could edit.
+        # It is the same command the writer may run (writer.yml, --allowedTools).
+        run: uv run --locked pytest
 
   ci:
     # The one check the ruleset requires. always(): it also runs, and fails, when a job above

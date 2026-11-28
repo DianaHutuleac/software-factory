@@ -23,3 +23,4 @@ building the harness, or **product owner wish** for a wish. Agents never write h
 | 2026-11-16 16:12 | Diana | Tried a direct push of an empty commit to `main`. Refused with `GH013`: "Changes must be made through a pull request" and "Required status check ci is expected". Removed the commit locally. | setup |
 | 2026-11-16 | Diana | Checked the `production` environment from session 2: Diana is the required reviewer, deploys only from `main`. No change. | setup |
 | 2026-11-16 | Diana | Opened the session 3 PR: `CODEOWNERS` (Diana and Vlad own the harness paths) and these log rows, written with Claude Code (Opus 5.5). | setup |
+| 2026-11-28 | Vlad | Session 4: built the app skeleton (Python 3.14, FastAPI, uv) and filled the stack steps in ci and writer, with Claude Code (Opus 5.5). | setup |

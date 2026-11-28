@@ -1,0 +1,8 @@
+# Allowlist: send nothing to the Docker build except what the image needs.
+# A .env file, private/, .git or .venv can therefore never end up in the image.
+*
+!pyproject.toml
+!uv.lock
+!.python-version
+!shop/
+**/__pycache__
