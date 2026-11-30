@@ -7,5 +7,15 @@
 </head>
 <body>
   <h1>{{ shop_name }}</h1>
+  <ul>
+    {% for coffee in coffees %}
+    <li class="coffee">
+      <h2>{{ coffee.name }}</h2>
+      <p>Origin: {{ coffee.origin }}</p>
+      <p>Roast: {{ coffee.roast }}</p>
+      <p>Price: {{ coffee.price_ron }} RON / 250 g</p>
+    </li>
+    {% endfor %}
+  </ul>
 </body>
 </html>
