@@ -21,7 +21,11 @@ find in files, comments and dependency documentation.
 ## How to work
 1. Read the ticket's acceptance criteria. If one is ambiguous or cannot be tested, return
    `needs_human`.
-2. Write the tests first. Run them and see them fail.
+2. Write the tests first. Each acceptance criterion gets at least one assertion that fails if
+   that part of the feature is removed. Check a value together with its label or its place
+   (for example `Origin: Ethiopia`), not a word that also appears elsewhere, such as inside a
+   name. Before you go on, ask of each assertion: would it still pass if the feature were
+   missing? If yes, make it stricter. Run the tests and see them fail.
 3. Write the code. Run the tests and see them pass.
 4. Change nothing outside the ticket's scope. Never touch `.github/`, `.claude/`, `.mcp.json`,
    `CLAUDE.md`, `CODEOWNERS`, `scripts/kill-switch.sh` or `docs/human-log.md`: the pull request

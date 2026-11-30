@@ -23,4 +23,16 @@ building the harness, or **product owner wish** for a wish. Agents never write h
 | 2026-11-16 16:12 | Diana | Tried a direct push of an empty commit to `main`. Refused with `GH013`: "Changes must be made through a pull request" and "Required status check ci is expected". Removed the commit locally. | setup |
 | 2026-11-16 | Diana | Checked the `production` environment from session 2: Diana is the required reviewer, deploys only from `main`. No change. | setup |
 | 2026-11-16 | Diana | Opened the session 3 PR: `CODEOWNERS` (Diana and Vlad own the harness paths) and these log rows, written with Claude Code (Opus 5.5). | setup |
+| 2026-11-20 19:30 | Diana | Allowed auto-merge in the repository and set the variable `AUTO_MERGE` to `true`, after the ruleset existed. | setup |
+| 2026-11-20 19:38 | Diana | Test wish #18 (auto-merge check): the planner wrote ticket #19, the writer opened PR #20, `ci` and the reviewer passed it, and it merged with no human click. | setup |
+| 2026-11-20 | Diana | Actions settings: actions must be pinned to a full commit SHA; only actions created by GitHub plus `anthropics/claude-code-action/base-action@*` are allowed; workflows from all external contributors need approval. | setup |
 | 2026-11-28 | Vlad | Session 4: built the app skeleton (Python 3.14, FastAPI, uv) and filled the stack steps in ci and writer, with Claude Code (Opus 5.5). | setup |
+| 2026-11-28 | Diana | Added `astral-sh/setup-uv@*` to the allowed actions, after `ci` on PR #21 was blocked. Checked that the pinned SHA is release v10.3.3 of the official repository. | setup |
+| 2026-11-28 23:45 | Diana | Reviewed PR #21 (app skeleton) as code owner, approved it and merged it. | setup |
+| 2026-11-29 00:12 | Diana | Created the Render web service from the public repository (free plan, auto-deploy off, health check `/health`) and added `RENDER_DEPLOY_HOOK_URL` as a secret of the `production` environment. Checked Render's GitHub access: sign-in only, not installed on any repository. | setup |
+| 2026-11-29 00:20 | Diana | Approved the deploy of the app skeleton (PR #21), run 46193190528. | deploy to production |
+| 2026-11-29 | Diana | Closed test wish #18. | setup |
+| 2026-11-30 22:44 | Vlad | Wish #22: the home page lists our three coffees. | product owner wish |
+| 2026-11-30 | Diana | The planner run on wish #22 was blocked: the Claude action uses `oven-sh/setup-bun` inside it, which was not allowed. Checked that the pinned SHA is release v2.2.0 of the official repository, added `oven-sh/setup-bun@*` to the allowed actions, and closed #22. | setup |
+| 2026-11-30 23:04 | Vlad | Re-sent the wish as #23. | product owner wish |
+| 2026-11-30 | Diana | The planner wrote ticket #24 and the writer opened PR #25; `ci` passed, but the reviewer requested changes: the origin tests could not fail, because each origin is also part of the coffee's name. There is no rework loop yet and no human edits an agent's PR, so Diana closed PR #25, ticket #24 and wish #23, and opened this harness PR: one rule in the writer's prompt (tests must fail when the feature is missing), written with Claude Code (Opus 5.5). | setup |
