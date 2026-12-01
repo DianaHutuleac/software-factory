@@ -3,11 +3,11 @@
 
 # Stage 1, only to copy the uv binary from. Same uv version as in ci and on the laptop.
 # ghcr.io/astral-sh/uv:0.12.4
-FROM ghcr.io/astral-sh/uv:0.12.4@sha256:d0a6eca6c669dc7e9c51218707b8438a3d30402733d739dcc00adb3e213e8f5c AS uv
+FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
 
 # Stage 2: install the dependencies from the lockfile, and nothing else.
 # python:3.14.7-slim-trixie
-FROM python:3.14.7-slim-trixie@sha256:51dafde81dbdb6ebde285137a295cf18a47ca95234fe388a343719cb97305b3d AS build
+FROM python:3.15.1-slim-trixie@sha256:533b0b2f9b5d46fd097091cf826f27902f1d6c3bca714b6dc74551356aa97a51 AS build
 COPY --from=uv /uv /usr/local/bin/uv
 # Compile .pyc files now, copy files instead of linking, use the image's Python (never
 # download one), and put the virtual environment at /app/.venv.
@@ -22,7 +22,7 @@ RUN uv sync --locked --no-dev
 
 # Stage 3: what runs on Render. The same Python image, without uv and without build tools.
 # python:3.14.7-slim-trixie
-FROM python:3.14.7-slim-trixie@sha256:51dafde81dbdb6ebde285137a295cf18a47ca95234fe388a343719cb97305b3d AS runtime
+FROM python:3.15.1-slim-trixie@sha256:533b0b2f9b5d46fd097091cf826f27902f1d6c3bca714b6dc74551356aa97a51 AS runtime
 # A user with no password, no home and no shell. The app's files stay owned by root, so the
 # running app cannot change its own code.
 RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin app
