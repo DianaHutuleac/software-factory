@@ -65,7 +65,7 @@ jobs:
 
       # The same toolchain and install as in ci.yml, so the writer's test run matches ci's.
       - name: Set up uv and Python
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.4" # exact uv, the same as in the Dockerfile
           python-version: "3.14.7" # exact Python, the same as .python-version
@@ -113,7 +113,7 @@ jobs:
         id: claude
         # The base action of anthropics/claude-code-action: it runs Claude Code and nothing
         # else. It puts no GitHub token in Claude's environment.
-        uses: anthropics/claude-code-action/base-action@f3b070c88125d33dbae5653df5f143101d4ea9dc # v1.0.276
+        uses: anthropics/claude-code-action/base-action@eb56b6666facdbd501035f4a0269d8caee2e7a8b # v1.0.289
         with:
           prompt_file: ${{ runner.temp }}/prompt.txt
           # The only step in this workflow that sees the Claude key.
@@ -190,7 +190,7 @@ jobs:
     steps:
       - name: Get a token for the writer app
         id: app
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.WRITER_APP_CLIENT_ID }}
           private-key: ${{ secrets.WRITER_APP_PRIVATE_KEY }}
