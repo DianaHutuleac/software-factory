@@ -1,0 +1,64 @@
+# Dependabot keeps the pins of harness item 4 current: the Python lockfile, the Docker base
+# images (pinned by digest) and the GitHub Actions (pinned by commit SHA).
+#
+# Every update is a pull request that goes through `ci` like any other. Nothing merges by
+# itself: the reviewer agent only reviews `ticket-*` branches and auto-merge is only turned on
+# by the writer, so a person approves and merges a Dependabot PR, and the deploy still waits for
+# the `production` approval.
+#
+# GitHub Actions updates change `.github/workflows/`. The `protected paths` job in `ci` refuses
+# them, because Dependabot is not on HARNESS_AUTHORS. That is on purpose: a code owner checks
+# that the new SHA is the release tag of the official repository and opens the same change as
+# their own harness PR.
+#
+# Cooldown: like `exclude-newer = "7 days"` in pyproject.toml, a release is only proposed after
+# 7 days. Security updates (turned on in the repository settings) do not wait.
+version: 2
+updates:
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Europe/Bucharest"
+    cooldown:
+      default-days: 7
+    groups:
+      python:
+        patterns: ["*"]
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps"
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Europe/Bucharest"
+    cooldown:
+      default-days: 7
+    groups:
+      docker:
+        patterns: ["*"]
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "deps"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Europe/Bucharest"
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "deps"
