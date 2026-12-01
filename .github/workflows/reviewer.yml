@@ -137,7 +137,7 @@ jobs:
         if: steps.check.outputs.go == 'true'
         # The base action of anthropics/claude-code-action: it runs Claude Code and nothing
         # else. It puts no GitHub token in Claude's environment.
-        uses: anthropics/claude-code-action/base-action@f3b070c88125d33dbae5653df5f143101d4ea9dc # v1.0.276
+        uses: anthropics/claude-code-action/base-action@eb56b6666facdbd501035f4a0269d8caee2e7a8b # v1.0.289
         with:
           prompt_file: ${{ runner.temp }}/prompt.txt
           # The only step in this workflow that sees the Claude key.
@@ -191,7 +191,7 @@ jobs:
     steps:
       - name: Get a token for the reviewer app
         id: app
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.REVIEWER_APP_CLIENT_ID }}
           private-key: ${{ secrets.REVIEWER_APP_PRIVATE_KEY }}
