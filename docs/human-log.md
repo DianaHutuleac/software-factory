@@ -39,3 +39,8 @@ building the harness, or **product owner wish** for a wish. Agents never write h
 | 2026-11-30 23:31 | Diana | Merged PR #26 (writer prompt: tests must fail without the feature), approved by Vlad. No deploy started: harness and document changes do not deploy. | setup |
 | 2026-11-30 | Vlad | Re-sent the wish as #27. | product owner wish |
 | 2026-11-30 | Diana | The planner wrote ticket #28; the writer stopped with `needs-human` because it was never told the exact test command and every other form was refused. Opened this harness PR: the writer's prompt now names `uv run --locked pytest` as its only command, written with Claude Code (Opus 5.5). Closed ticket #28 and wish #27. | setup |
+| 2026-11-30 23:52 | Diana | Merged PR #29 (writer prompt: the one test command), approved by Vlad. No deploy started. | setup |
+| 2026-11-30 23:56 | Vlad | Re-sent the wish as #30: the home page lists our three coffees. The planner wrote ticket #31, the writer opened PR #32, `ci` and the reviewer passed it, and it merged at 2026-12-01 00:00 with no human click. | product owner wish |
+| 2026-12-01 00:04 | Diana | Approved the deploy of PR #32 (ticket #31, the coffee list), run 46522686572, with the comment "Approved for deploy." The live site lists the three coffees. | deploy to production |
+| 2026-12-01 | Diana | Closed wish #30 (done by ticket #31 and PR #32). | setup |
+| 2026-12-01 | Diana | Opened the kill switch PR: `scripts/kill-switch.sh` disables the planner, writer and reviewer workflows, cancels their unfinished runs and deletes the Claude API key, written with Claude Code (Opus 5.5). Checked it with `--dry-run`. | setup |
