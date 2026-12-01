@@ -44,3 +44,4 @@ building the harness, or **product owner wish** for a wish. Agents never write h
 | 2026-12-01 00:04 | Diana | Approved the deploy of PR #32 (ticket #31, the coffee list), run 46522686572, with the comment "Approved for deploy." The live site lists the three coffees. | deploy to production |
 | 2026-12-01 | Diana | Closed wish #30 (done by ticket #31 and PR #32). | setup |
 | 2026-12-01 | Diana | Opened the kill switch PR: `scripts/kill-switch.sh` disables the planner, writer and reviewer workflows, cancels their unfinished runs and deletes the Claude API key, written with Claude Code (Opus 5.5). Checked it with `--dry-run`. | setup |
+| 2026-12-01 | Diana | Turned on Dependabot security updates (0 open alerts at the time) and opened the PR with `.github/dependabot.yml`: weekly version updates for uv, Docker and GitHub Actions with a 7-day cooldown, written with Claude Code (Opus 5.5). | setup |
